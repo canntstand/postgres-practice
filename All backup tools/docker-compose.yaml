@@ -18,7 +18,7 @@ services:
       start_interval: 5s
     volumes:
       - postgres_data:/var/lib/postgresql
-      - ./sql/init.sql:/docker-entrypoint-initdb.d/01-init-sql:ro
+      - ./sql/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
 
 volumes:
   postgres_data:
