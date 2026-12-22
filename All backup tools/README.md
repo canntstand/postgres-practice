@@ -187,9 +187,3 @@ docker cp "$(docker compose ps -q db):/tmp/globals.sql" ./backups/globals.sql
 Get-Item .\backups\db.dump | Select-Object Name, Length
 Get-FileHash .\backups\db.dump -Algorithm SHA256
 ```
-
-## Примечания
-
-- Файлы `.env` и `backups/` исключены из Git через `.gitignore`.
-- Не добавляйте в репозиторий дампы, файлы с глобальными объектами и реальные пароли.
-- `db.dump` восстанавливается через `pg_restore`, а `globals.sql` содержит SQL-команды для выполнения через `psql`.
